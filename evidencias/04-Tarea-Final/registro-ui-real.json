@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-29T04:39:55.789Z",
+  "frontend": "http://localhost:3000",
+  "registrationUI": true,
+  "customerRoleVerified": true,
+  "httpOnlyCookie": true,
+  "adminBlocked": true,
+  "temporaryUserRemoved": true,
+  "finalRoute": "/",
+  "passed": true
+}
