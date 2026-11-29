@@ -1,0 +1,52 @@
+[
+  {
+    "nombre": "Laptop Lenovo IdeaPad",
+    "precio": 2199.9,
+    "descripcion": "Laptop de 15 pulgadas con SSD de 512 GB."
+  },
+  {
+    "nombre": "Smartphone Samsung Galaxy",
+    "precio": 1199.9,
+    "descripcion": "Smartphone con pantalla AMOLED y cámara de alta resolución."
+  },
+  {
+    "nombre": "Smartwatch Xiaomi Mi Band 9",
+    "precio": 199.9,
+    "descripcion": "Pulsera inteligente con monitoreo de salud."
+  },
+  {
+    "nombre": "Audífonos inalámbricos JBL",
+    "precio": 249.9,
+    "descripcion": "Audio inalámbrico con estuche de carga."
+  },
+  {
+    "nombre": "Teclado mecánico",
+    "precio": 189.9,
+    "descripcion": "Teclado mecánico compacto con iluminación."
+  },
+  {
+    "nombre": "Mouse inalámbrico Logitech",
+    "precio": 89.9,
+    "descripcion": "Mouse ergonómico con conexión inalámbrica."
+  },
+  {
+    "nombre": "Monitor LG",
+    "precio": 699.9,
+    "descripcion": "Monitor IPS Full HD de 24 pulgadas."
+  },
+  {
+    "nombre": "Tablet Samsung Galaxy Tab",
+    "precio": 999.9,
+    "descripcion": "Tablet de 11 pulgadas para estudio y entretenimiento."
+  },
+  {
+    "nombre": "Parlante Bluetooth",
+    "precio": 159.9,
+    "descripcion": "Parlante portátil con batería recargable."
+  },
+  {
+    "nombre": "Hub USB-C",
+    "precio": 79.9,
+    "descripcion": "Adaptador multipuerto para conectar tus accesorios."
+  }
+]
