@@ -1,0 +1,16 @@
+
+Vercel https://lab15-nexamarket.vercel.app
+PASS deployed login200
+PASS CUSTOMER production login
+PASS real MySQL catalog
+PASS Audio filter2
+PASS detail image
+PASS CUSTOMER admin blocked
+PASS CUSTOMER direct mutation403
+PASS ADMIN production login
+PASS ADMIN production create
+PASS production update persistent reload
+PASS production temporary delete
+PASS Secure HttpOnly SameSiteLax production cookie
+PASS production mobile390 / no global overflow
+PASS production mobile390 /admin no global overflow

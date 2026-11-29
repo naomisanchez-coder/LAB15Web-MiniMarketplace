@@ -1,0 +1,626 @@
+{
+  "completed": true,
+  "tests": [
+    {
+      "method": "GET",
+      "endpoint": "/health",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Conexión MySQL operativa.",
+        "data": {
+          "database": "mysql"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Inicio de sesión correcto.",
+        "data": {
+          "user": {
+            "id": 2,
+            "nombre": "Evaluación ADMIN",
+            "role": "ADMIN"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Inicio de sesión correcto.",
+        "data": {
+          "user": {
+            "id": 1,
+            "nombre": "Evaluación CUSTOMER",
+            "role": "CUSTOMER"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "success": false,
+        "message": "Credenciales incorrectas.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "status": 201,
+      "expected": 201,
+      "response": {
+        "success": true,
+        "message": "Usuario registrado correctamente.",
+        "data": {
+          "user": {
+            "id": 4,
+            "nombre": "Prueba temporal de seguridad",
+            "role": "CUSTOMER"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "status": 409,
+      "expected": 409,
+      "response": {
+        "success": false,
+        "message": "El correo ya está registrado.",
+        "data": null
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Sesión verificada.",
+        "data": {
+          "id": 1,
+          "nombre": "Evaluación CUSTOMER",
+          "role": "CUSTOMER"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products",
+      "status": 401,
+      "expected": 401,
+      "response": {
+        "success": false,
+        "message": "Debes iniciar sesión.",
+        "data": null
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Productos obtenidos correctamente.",
+        "data": [
+          {
+            "id": 1,
+            "nombre": "Laptop Lenovo IdeaPad",
+            "precio": "2199.90",
+            "descripcion": "Laptop de 15 pulgadas con SSD de 512 GB.",
+            "ImageUrl": "/products/laptop.svg",
+            "CategoryId": 1,
+            "createdAt": "2026-11-29T04:30:54.000Z",
+            "updatedAt": "2026-11-29T04:30:54.000Z",
+            "Category": {
+              "id": 1,
+              "nombre": "Laptops y computación",
+              "createdAt": "2026-11-29T04:30:51.000Z",
+              "updatedAt": "2026-11-29T04:30:51.000Z"
+            }
+          },
+          {
+            "id": 2,
+            "nombre": "Smartphone Samsung Galaxy",
+            "precio": "1199.90",
+            "descripcion": "Smartphone con pantalla AMOLED y cámara de alta resolución.",
+            "ImageUrl": "/products/smartphone.svg",
+            "CategoryId": 2,
+            "createdAt": "2026-11-29T04:30:55.000Z",
+            "updatedAt": "2026-11-29T04:30:55.000Z",
+            "Category": {
+              "id": 2,
+              "nombre": "Smartphones y tablets",
+              "createdAt": "2026-11-29T04:30:52.000Z",
+              "updatedAt": "2026-11-29T04:30:52.000Z"
+            }
+          },
+          {
+            "id": 3,
+            "nombre": "Smartwatch Xiaomi Mi Band 9",
+            "precio": "199.90",
+            "descripcion": "Pulsera inteligente con monitoreo de salud.",
+            "ImageUrl": "/products/wearable.svg",
+            "CategoryId": 5,
+            "createdAt": "2026-11-29T04:30:55.000Z",
+            "updatedAt": "2026-11-29T04:30:55.000Z",
+            "Category": {
+              "id": 5,
+              "nombre": "Wearables",
+              "createdAt": "2026-11-29T04:30:54.000Z",
+              "updatedAt": "2026-11-29T04:30:54.000Z"
+            }
+          },
+          {
+            "id": 4,
+            "nombre": "Audífonos inalámbricos JBL",
+            "precio": "249.90",
+            "descripcion": "Audio inalámbrico con estuche de carga.",
+            "ImageUrl": "/products/audio.svg",
+            "CategoryId": 3,
+            "createdAt": "2026-11-29T04:30:56.000Z",
+            "updatedAt": "2026-11-29T04:30:56.000Z",
+            "Category": {
+              "id": 3,
+              "nombre": "Audio",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 5,
+            "nombre": "Teclado mecánico",
+            "precio": "189.90",
+            "descripcion": "Teclado mecánico compacto con iluminación.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:30:57.000Z",
+            "updatedAt": "2026-11-29T04:30:57.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 6,
+            "nombre": "Mouse inalámbrico Logitech",
+            "precio": "89.90",
+            "descripcion": "Mouse ergonómico con conexión inalámbrica.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:30:57.000Z",
+            "updatedAt": "2026-11-29T04:30:57.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 7,
+            "nombre": "Monitor LG",
+            "precio": "699.90",
+            "descripcion": "Monitor IPS Full HD de 24 pulgadas.",
+            "ImageUrl": "/products/laptop.svg",
+            "CategoryId": 1,
+            "createdAt": "2026-11-29T04:30:58.000Z",
+            "updatedAt": "2026-11-29T04:30:58.000Z",
+            "Category": {
+              "id": 1,
+              "nombre": "Laptops y computación",
+              "createdAt": "2026-11-29T04:30:51.000Z",
+              "updatedAt": "2026-11-29T04:30:51.000Z"
+            }
+          },
+          {
+            "id": 8,
+            "nombre": "Tablet Samsung Galaxy Tab",
+            "precio": "999.90",
+            "descripcion": "Tablet de 11 pulgadas para estudio y entretenimiento.",
+            "ImageUrl": "/products/smartphone.svg",
+            "CategoryId": 2,
+            "createdAt": "2026-11-29T04:30:59.000Z",
+            "updatedAt": "2026-11-29T04:30:59.000Z",
+            "Category": {
+              "id": 2,
+              "nombre": "Smartphones y tablets",
+              "createdAt": "2026-11-29T04:30:52.000Z",
+              "updatedAt": "2026-11-29T04:30:52.000Z"
+            }
+          },
+          {
+            "id": 9,
+            "nombre": "Parlante Bluetooth",
+            "precio": "159.90",
+            "descripcion": "Parlante portátil con batería recargable.",
+            "ImageUrl": "/products/audio.svg",
+            "CategoryId": 3,
+            "createdAt": "2026-11-29T04:30:59.000Z",
+            "updatedAt": "2026-11-29T04:30:59.000Z",
+            "Category": {
+              "id": 3,
+              "nombre": "Audio",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 10,
+            "nombre": "Hub USB-C",
+            "precio": "79.90",
+            "descripcion": "Adaptador multipuerto para conectar tus accesorios.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:31:00.000Z",
+            "updatedAt": "2026-11-29T04:31:00.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/categories",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Categorías obtenidas.",
+        "data": [
+          {
+            "id": 4,
+            "nombre": "Accesorios",
+            "createdAt": "2026-11-29T04:30:53.000Z",
+            "updatedAt": "2026-11-29T04:30:53.000Z"
+          },
+          {
+            "id": 3,
+            "nombre": "Audio",
+            "createdAt": "2026-11-29T04:30:53.000Z",
+            "updatedAt": "2026-11-29T04:30:53.000Z"
+          },
+          {
+            "id": 1,
+            "nombre": "Laptops y computación",
+            "createdAt": "2026-11-29T04:30:51.000Z",
+            "updatedAt": "2026-11-29T04:30:51.000Z"
+          },
+          {
+            "id": 2,
+            "nombre": "Smartphones y tablets",
+            "createdAt": "2026-11-29T04:30:52.000Z",
+            "updatedAt": "2026-11-29T04:30:52.000Z"
+          },
+          {
+            "id": 5,
+            "nombre": "Wearables",
+            "createdAt": "2026-11-29T04:30:54.000Z",
+            "updatedAt": "2026-11-29T04:30:54.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "success": false,
+        "message": "No tienes permisos para esta operación.",
+        "data": null
+      }
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/products/1",
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "success": false,
+        "message": "No tienes permisos para esta operación.",
+        "data": null
+      }
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/products/1",
+      "status": 403,
+      "expected": 403,
+      "response": {
+        "success": false,
+        "message": "No tienes permisos para esta operación.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 201,
+      "expected": 201,
+      "response": {
+        "success": true,
+        "message": "Producto creado correctamente.",
+        "data": {
+          "id": 17,
+          "nombre": "Prueba temporal CRUD 1795926951723",
+          "precio": "199.90",
+          "descripcion": "Registro temporal para integración",
+          "CategoryId": 4,
+          "ImageUrl": "/products/laptop.svg",
+          "updatedAt": "2026-11-29T04:35:52.673Z",
+          "createdAt": "2026-11-29T04:35:52.673Z"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products/17",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Producto obtenido correctamente.",
+        "data": {
+          "id": 17,
+          "nombre": "Prueba temporal CRUD 1795926951723",
+          "precio": "199.90",
+          "descripcion": "Registro temporal para integración",
+          "ImageUrl": "/products/laptop.svg",
+          "CategoryId": 4,
+          "createdAt": "2026-11-29T04:35:52.000Z",
+          "updatedAt": "2026-11-29T04:35:52.000Z",
+          "Category": {
+            "id": 4,
+            "nombre": "Accesorios",
+            "createdAt": "2026-11-29T04:30:53.000Z",
+            "updatedAt": "2026-11-29T04:30:53.000Z"
+          }
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/products/17",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Producto actualizado correctamente.",
+        "data": {
+          "id": 17,
+          "nombre": "Prueba temporal actualizada",
+          "precio": "229.90",
+          "descripcion": "Actualización temporal",
+          "ImageUrl": "/products/accessory.svg",
+          "CategoryId": 4,
+          "createdAt": "2026-11-29T04:35:52.000Z",
+          "updatedAt": "2026-11-29T04:35:53.821Z",
+          "Category": {
+            "id": 4,
+            "nombre": "Accesorios",
+            "createdAt": "2026-11-29T04:30:53.000Z",
+            "updatedAt": "2026-11-29T04:30:53.000Z"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products/17",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Producto obtenido correctamente.",
+        "data": {
+          "id": 17,
+          "nombre": "Prueba temporal actualizada",
+          "precio": "229.90",
+          "descripcion": "Actualización temporal",
+          "ImageUrl": "/products/accessory.svg",
+          "CategoryId": 4,
+          "createdAt": "2026-11-29T04:35:52.000Z",
+          "updatedAt": "2026-11-29T04:35:53.000Z",
+          "Category": {
+            "id": 4,
+            "nombre": "Accesorios",
+            "createdAt": "2026-11-29T04:30:53.000Z",
+            "updatedAt": "2026-11-29T04:30:53.000Z"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products?categoryId=4",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Productos obtenidos correctamente.",
+        "data": [
+          {
+            "id": 5,
+            "nombre": "Teclado mecánico",
+            "precio": "189.90",
+            "descripcion": "Teclado mecánico compacto con iluminación.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:30:57.000Z",
+            "updatedAt": "2026-11-29T04:30:57.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 6,
+            "nombre": "Mouse inalámbrico Logitech",
+            "precio": "89.90",
+            "descripcion": "Mouse ergonómico con conexión inalámbrica.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:30:57.000Z",
+            "updatedAt": "2026-11-29T04:30:57.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 10,
+            "nombre": "Hub USB-C",
+            "precio": "79.90",
+            "descripcion": "Adaptador multipuerto para conectar tus accesorios.",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:31:00.000Z",
+            "updatedAt": "2026-11-29T04:31:00.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          },
+          {
+            "id": 17,
+            "nombre": "Prueba temporal actualizada",
+            "precio": "229.90",
+            "descripcion": "Actualización temporal",
+            "ImageUrl": "/products/accessory.svg",
+            "CategoryId": 4,
+            "createdAt": "2026-11-29T04:35:52.000Z",
+            "updatedAt": "2026-11-29T04:35:53.000Z",
+            "Category": {
+              "id": 4,
+              "nombre": "Accesorios",
+              "createdAt": "2026-11-29T04:30:53.000Z",
+              "updatedAt": "2026-11-29T04:30:53.000Z"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+        "data": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/products",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "El nombre es obligatorio y admite hasta 100 caracteres.",
+        "data": null
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products/invalid",
+      "status": 400,
+      "expected": 400,
+      "response": {
+        "success": false,
+        "message": "ID inválido.",
+        "data": null
+      }
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/products/17",
+      "status": 200,
+      "expected": 200,
+      "response": {
+        "success": true,
+        "message": "Producto eliminado correctamente.",
+        "data": null
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/products/17",
+      "status": 404,
+      "expected": 404,
+      "response": {
+        "success": false,
+        "message": "Producto no encontrado.",
+        "data": null
+      }
+    }
+  ]
+}

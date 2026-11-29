@@ -1,0 +1,1 @@
+Pruebas de integración real aprobadas: 26. Usuario temporal creado para comprobar registro y rol CUSTOMER; no se publica su contraseña.

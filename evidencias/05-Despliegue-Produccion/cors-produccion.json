@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-29T04:36:35.311Z",
+  "service": "https://lab15-nexamarket-api.onrender.com",
+  "waitedForDeployment": true,
+  "passed": true,
+  "results": [
+    {
+      "origin": "https://lab15-nexamarket.vercel.app",
+      "status": 204,
+      "expected": 204,
+      "allowOrigin": "https://lab15-nexamarket.vercel.app",
+      "allowCredentials": "true",
+      "allowedMethods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+      "passed": true
+    },
+    {
+      "origin": "http://localhost:3000",
+      "status": 204,
+      "expected": 204,
+      "allowOrigin": "http://localhost:3000",
+      "allowCredentials": "true",
+      "allowedMethods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+      "passed": true
+    },
+    {
+      "origin": "https://evil.example",
+      "status": 403,
+      "expected": 403,
+      "allowOrigin": null,
+      "allowCredentials": null,
+      "allowedMethods": null,
+      "passed": true
+    }
+  ]
+}

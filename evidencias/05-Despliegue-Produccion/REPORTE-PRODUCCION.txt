@@ -1,0 +1,24 @@
+GET https://lab15-nexamarket-api.onrender.com/health
+HTTP 200
+{"success":true,"message":"Conexión MySQL operativa.","data":{"database":"mysql"}}
+
+Vercel https://lab15-nexamarket.vercel.app
+FAIL page.waitForLoadState: Timeout 30000ms exceeded.
+
+Vercel https://lab15-nexamarket.vercel.app
+PASS deployed login200
+FAIL page.waitForURL: Timeout 60000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "https://lab15-nexamarket.vercel.app/" until "load"
+  navigated to "https://lab15-nexamarket.vercel.app/login?next=%2F"
+  navigated to "https://lab15-nexamarket.vercel.app/login?next=%2F"
+============================================================
+
+Vercel https://lab15-nexamarket.vercel.app
+PASS deployed login200
+FAIL page.waitForURL: Timeout 60000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "https://lab15-nexamarket.vercel.app/" until "load"
+  navigated to "https://lab15-nexamarket.vercel.app/login?next=%2F"
+  navigated to "https://lab15-nexamarket.vercel.app/login?next=%2F"
+============================================================
