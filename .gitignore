@@ -11,3 +11,5 @@ playwright-report/
 test-results/
 CONCLUSIONES-LAB15.txt
 CREDENCIALES-PRUEBA.txt
+
+.guided-replay/

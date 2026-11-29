@@ -1,0 +1,15 @@
+PASS login render
+PASS register render
+PASS mobile390 no horizontal overflow
+PASS CUSTOMER login
+PASS CUSTOMER real catalog10
+PASS category filter Audio2
+PASS detail image real
+PASS CUSTOMER blocked admin
+PASS CUSTOMER direct mutation403
+PASS logout
+PASS ADMIN login
+PASS ADMIN create persisted
+PASS ADMIN update reload persistence
+PASS ADMIN delete temporary catalog10 preserved
+PASS HttpOnly SameSiteLax cookie

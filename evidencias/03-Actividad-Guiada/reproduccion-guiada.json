@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-29T04:32:40.850Z",
+  "commit": "dfbc383",
+  "backend": "http://localhost:3002",
+  "frontend": "http://localhost:3003",
+  "adaptacion": "Reproducción tardía del commit guiado por bloqueo previo de Railway. Sólo se ajustó turbopack.root para reutilizar dependencias.",
+  "screenshots": 7,
+  "crudUI": {
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "pageErrors": []
+}

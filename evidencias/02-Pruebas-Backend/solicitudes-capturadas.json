@@ -1,0 +1,60 @@
+[
+  {
+    "method": "POST",
+    "url": "http://localhost:3002/api/products",
+    "status": 201,
+    "timestamp": "2026-11-29T04:33:28.031Z",
+    "request": {
+      "nombre": "Producto temporal evidencia HTTP",
+      "precio": 199.9,
+      "descripcion": "Registro real temporal para comprobar POST, PUT y DELETE."
+    },
+    "response": {
+      "success": true,
+      "message": "Producto creado correctamente.",
+      "data": {
+        "id": 16,
+        "nombre": "Producto temporal evidencia HTTP",
+        "precio": "199.90",
+        "descripcion": "Registro real temporal para comprobar POST, PUT y DELETE.",
+        "updatedAt": "2026-11-29T04:33:28.036Z",
+        "createdAt": "2026-11-29T04:33:28.036Z"
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "url": "http://localhost:3002/api/products/16",
+    "status": 200,
+    "timestamp": "2026-11-29T04:33:28.372Z",
+    "request": {
+      "nombre": "Producto temporal evidencia actualizado",
+      "precio": 229.9,
+      "descripcion": "Actualización real persistida en MySQL."
+    },
+    "response": {
+      "success": true,
+      "message": "Producto actualizado correctamente.",
+      "data": {
+        "id": 16,
+        "nombre": "Producto temporal evidencia actualizado",
+        "precio": "229.90",
+        "descripcion": "Actualización real persistida en MySQL.",
+        "createdAt": "2026-11-29T04:33:28.000Z",
+        "updatedAt": "2026-11-29T04:33:28.509Z"
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "url": "http://localhost:3002/api/products/16",
+    "status": 200,
+    "timestamp": "2026-11-29T04:33:28.805Z",
+    "request": null,
+    "response": {
+      "success": true,
+      "message": "Producto eliminado correctamente.",
+      "data": null
+    }
+  }
+]

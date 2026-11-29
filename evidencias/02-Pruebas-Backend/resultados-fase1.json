@@ -1,0 +1,226 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Conexión MySQL operativa.",
+      "data": {
+        "database": "mysql"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Productos obtenidos correctamente.",
+      "data": [
+        {
+          "id": 1,
+          "nombre": "Laptop Lenovo IdeaPad",
+          "precio": "2199.90",
+          "descripcion": "Laptop de 15 pulgadas con SSD de 512 GB.",
+          "createdAt": "2026-11-29T04:30:54.000Z",
+          "updatedAt": "2026-11-29T04:30:54.000Z"
+        },
+        {
+          "id": 2,
+          "nombre": "Smartphone Samsung Galaxy",
+          "precio": "1199.90",
+          "descripcion": "Smartphone con pantalla AMOLED y cámara de alta resolución.",
+          "createdAt": "2026-11-29T04:30:55.000Z",
+          "updatedAt": "2026-11-29T04:30:55.000Z"
+        },
+        {
+          "id": 3,
+          "nombre": "Smartwatch Xiaomi Mi Band 9",
+          "precio": "199.90",
+          "descripcion": "Pulsera inteligente con monitoreo de salud.",
+          "createdAt": "2026-11-29T04:30:55.000Z",
+          "updatedAt": "2026-11-29T04:30:55.000Z"
+        },
+        {
+          "id": 4,
+          "nombre": "Audífonos inalámbricos JBL",
+          "precio": "249.90",
+          "descripcion": "Audio inalámbrico con estuche de carga.",
+          "createdAt": "2026-11-29T04:30:56.000Z",
+          "updatedAt": "2026-11-29T04:30:56.000Z"
+        },
+        {
+          "id": 5,
+          "nombre": "Teclado mecánico",
+          "precio": "189.90",
+          "descripcion": "Teclado mecánico compacto con iluminación.",
+          "createdAt": "2026-11-29T04:30:57.000Z",
+          "updatedAt": "2026-11-29T04:30:57.000Z"
+        },
+        {
+          "id": 6,
+          "nombre": "Mouse inalámbrico Logitech",
+          "precio": "89.90",
+          "descripcion": "Mouse ergonómico con conexión inalámbrica.",
+          "createdAt": "2026-11-29T04:30:57.000Z",
+          "updatedAt": "2026-11-29T04:30:57.000Z"
+        },
+        {
+          "id": 7,
+          "nombre": "Monitor LG",
+          "precio": "699.90",
+          "descripcion": "Monitor IPS Full HD de 24 pulgadas.",
+          "createdAt": "2026-11-29T04:30:58.000Z",
+          "updatedAt": "2026-11-29T04:30:58.000Z"
+        },
+        {
+          "id": 8,
+          "nombre": "Tablet Samsung Galaxy Tab",
+          "precio": "999.90",
+          "descripcion": "Tablet de 11 pulgadas para estudio y entretenimiento.",
+          "createdAt": "2026-11-29T04:30:59.000Z",
+          "updatedAt": "2026-11-29T04:30:59.000Z"
+        },
+        {
+          "id": 9,
+          "nombre": "Parlante Bluetooth",
+          "precio": "159.90",
+          "descripcion": "Parlante portátil con batería recargable.",
+          "createdAt": "2026-11-29T04:30:59.000Z",
+          "updatedAt": "2026-11-29T04:30:59.000Z"
+        },
+        {
+          "id": 10,
+          "nombre": "Hub USB-C",
+          "precio": "79.90",
+          "descripcion": "Adaptador multipuerto para conectar tus accesorios.",
+          "createdAt": "2026-11-29T04:31:00.000Z",
+          "updatedAt": "2026-11-29T04:31:00.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/products",
+    "status": 201,
+    "response": {
+      "success": true,
+      "message": "Producto creado correctamente.",
+      "data": {
+        "id": 12,
+        "nombre": "Prueba temporal CRUD",
+        "precio": "199.90",
+        "descripcion": "Registro temporal",
+        "updatedAt": "2026-11-29T04:32:01.918Z",
+        "createdAt": "2026-11-29T04:32:01.918Z"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/products/12",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Producto obtenido correctamente.",
+      "data": {
+        "id": 12,
+        "nombre": "Prueba temporal CRUD",
+        "precio": "199.90",
+        "descripcion": "Registro temporal",
+        "createdAt": "2026-11-29T04:32:01.000Z",
+        "updatedAt": "2026-11-29T04:32:01.000Z"
+      }
+    }
+  },
+  {
+    "method": "PUT",
+    "path": "/api/products/12",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Producto actualizado correctamente.",
+      "data": {
+        "id": 12,
+        "nombre": "Prueba actualizada",
+        "precio": "229.90",
+        "descripcion": null,
+        "createdAt": "2026-11-29T04:32:01.000Z",
+        "updatedAt": "2026-11-29T04:32:02.355Z"
+      }
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/products/12",
+    "status": 200,
+    "response": {
+      "success": true,
+      "message": "Producto eliminado correctamente.",
+      "data": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/products/12",
+    "status": 404,
+    "response": {
+      "success": false,
+      "message": "Producto no encontrado.",
+      "data": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/products",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+      "data": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/products",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+      "data": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/products",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "El precio debe ser mayor que cero, con máximo dos decimales y ocho enteros.",
+      "data": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/products",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "El nombre es obligatorio y admite hasta 100 caracteres.",
+      "data": null
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/products/invalid",
+    "status": 400,
+    "response": {
+      "success": false,
+      "message": "ID inválido.",
+      "data": null
+    }
+  }
+]

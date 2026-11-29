@@ -73,6 +73,6 @@ async function call(method, endpoint, body, expected, token) {
       try { await call('DELETE', `/api/products/${createdId}`, undefined, 200, adminToken); }
       catch { console.error(`Producto temporal pendiente de limpiar: ${createdId}`); }
     }
-    fs.writeFileSync(path.join(__dirname, '../../evidencias/04-Tarea-Final/resultados-integracion-final.json'), JSON.stringify({ completed: !process.exitCode, tests: results }, null, 2));
+    fs.writeFileSync(process.env.INTEGRATION_REPORT || path.join(__dirname, '../../evidencias/04-Tarea-Final/resultados-integracion-final.json'), JSON.stringify({ completed: !process.exitCode, tests: results }, null, 2));
   }
 })();
