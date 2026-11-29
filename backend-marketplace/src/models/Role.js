@@ -1,0 +1,1 @@
+const {DataTypes}=require('sequelize');const db=require('../config/database');module.exports=db.define('Role',{id:{type:DataTypes.INTEGER,primaryKey:true,autoIncrement:true},nombre:{type:DataTypes.ENUM('CUSTOMER','ADMIN'),allowNull:false,unique:true}},{tableName:'Roles',timestamps:true});

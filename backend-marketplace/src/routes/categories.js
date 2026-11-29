@@ -1,0 +1,1 @@
+const router=require('express').Router();const {Category}=require('../models');const {requireAuth}=require('../middlewares/auth');router.get('/',requireAuth,async(req,res,next)=>{try{res.json({success:true,message:'Categorías obtenidas.',data:await Category.findAll({order:[['nombre','ASC']]})});}catch(e){next(e);}});module.exports=router;

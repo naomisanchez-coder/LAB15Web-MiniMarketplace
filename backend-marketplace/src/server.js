@@ -1,9 +1,11 @@
 require('dotenv').config({ quiet: true });
 const app = require('./app');
 const sequelize = require('./config/database');
-require('./models/Product');
+require('./models');
+const {tokenSecret}=require('./middlewares/auth');
 async function start() {
  try {
+  tokenSecret();
   await sequelize.authenticate();
   console.log('Conexión MySQL establecida correctamente.');
   await sequelize.sync();

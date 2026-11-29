@@ -1,8 +1,10 @@
 const router = require('express').Router();
 const { getAllProducts, getProductById, createProduct, updateProduct, deleteProduct } = require('../controllers/product.controller');
+const {requireAuth,requireRole}=require('../middlewares/auth');
+router.use(requireAuth);
 router.get('/', getAllProducts);
 router.get('/:id', getProductById);
-router.post('/', createProduct);
-router.put('/:id', updateProduct);
-router.delete('/:id', deleteProduct);
+router.post('/', requireRole('ADMIN'), createProduct);
+router.put('/:id', requireRole('ADMIN'), updateProduct);
+router.delete('/:id', requireRole('ADMIN'), deleteProduct);
 module.exports = router;

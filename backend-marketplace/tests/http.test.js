@@ -71,33 +71,10 @@ test('preflight rechaza frontend ajeno', async () => {
   assert.equal(body.success, false);
 });
 
-for (const id of ['0', '-1', 'abc', '1.5', '2147483648']) {
-  test(`GET y DELETE rechazan ID inválido ${id} antes de consultar MySQL`, async () => {
-    for (const method of ['GET', 'DELETE']) {
-      const { response, body } = await request(`/api/products/${id}`, { method });
-      assert.equal(response.status, 400);
-      assert.equal(body.success, false);
-      assert.match(body.message, /ID/);
-    }
-  });
-}
-
-for (const product of [
-  {}, { nombre: '   ', precio: 5 }, { nombre: 'a'.repeat(101), precio: 5 },
-  { nombre: 'Prueba', precio: -1 }, { nombre: 'Prueba', precio: 0 },
-  { nombre: 'Prueba', precio: 'abc' }, { nombre: 'Prueba', precio: '1.005' },
-  { nombre: 'Prueba', precio: 1, descripcion: {} }
-]) {
-  test(`POST y PUT validan cuerpo ${JSON.stringify(product).slice(0, 70)} antes de MySQL`, async () => {
-    for (const [method, path] of [['POST', '/api/products'], ['PUT', '/api/products/1']]) {
-      const { response, body } = await request(path, {
-        method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(product)
-      });
-      assert.equal(response.status, 400);
-      assert.equal(body.success, false);
-      assert.equal(body.data, null);
-    }
-  });
+for (const [method, path] of [['GET','/api/products'],['GET','/api/products/1'],['POST','/api/products'],['PUT','/api/products/1'],['DELETE','/api/products/1'],['GET','/api/categories'],['GET','/api/auth/me']]) {
+ test(`${method} ${path} exige autenticación antes de MySQL`,async()=>{
+ const {response,body}=await request(path,{method});assert.equal(response.status,401);assert.equal(body.success,false);assert.equal(body.data,null);
+ });
 }
 
 test('JSON malformado produce 400 y conserva contrato de error', async () => {

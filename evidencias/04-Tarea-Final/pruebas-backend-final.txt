@@ -1,0 +1,66 @@
+
+> backend-marketplace@1.0.0 test
+> node --test tests/*.test.js
+
+✔ raíz devuelve contrato JSON y oculta X-Powered-By (27.153208ms)
+✔ ruta inexistente devuelve 404 JSON (3.192ms)
+✔ CORS permite origen autorizado con credenciales (3.327125ms)
+✔ CORS rechaza origen no autorizado sin publicar comodines (2.653583ms)
+✔ preflight permite PUT desde frontend autorizado (2.260209ms)
+✔ preflight rechaza frontend ajeno (1.948166ms)
+✔ GET /api/products exige autenticación antes de MySQL (1.853584ms)
+✔ GET /api/products/1 exige autenticación antes de MySQL (2.011708ms)
+✔ POST /api/products exige autenticación antes de MySQL (1.941125ms)
+✔ PUT /api/products/1 exige autenticación antes de MySQL (3.241ms)
+✔ DELETE /api/products/1 exige autenticación antes de MySQL (2.04975ms)
+✔ GET /api/categories exige autenticación antes de MySQL (1.479583ms)
+✔ GET /api/auth/me exige autenticación antes de MySQL (1.006625ms)
+✔ JSON malformado produce 400 y conserva contrato de error (9.875584ms)
+✔ cuerpo superior a 100 KB se rechaza antes de consultar MySQL (2.797417ms)
+✔ token ilegible: rechaza sesión antes de MySQL (29.507167ms)
+✔ esquema incorrecto: rechaza sesión antes de MySQL (2.432541ms)
+✔ token vencido: rechaza sesión antes de MySQL (2.480042ms)
+✔ firma incorrecta: rechaza sesión antes de MySQL (3.005ms)
+✔ issuer incorrecto: rechaza sesión antes de MySQL (2.159291ms)
+✔ audience incorrecta: rechaza sesión antes de MySQL (3.300666ms)
+✔ algoritmo HS384: rechaza sesión antes de MySQL (2.056916ms)
+✔ registro valida datos antes de MySQL: {} (14.810709ms)
+✔ registro valida datos antes de MySQL: {"nombre":" ","email":"test@example.test","passwor (1.63725ms)
+✔ registro valida datos antes de MySQL: {"nombre":"Estudiante","email":"invalido","passwor (1.8195ms)
+✔ registro valida datos antes de MySQL: {"nombre":"Estudiante","email":"test@example.test" (1.752042ms)
+✔ registro valida datos antes de MySQL: {"nombre":"Estudiante","email":"test@example.test" (1.455791ms)
+✔ registro valida datos antes de MySQL: {"nombre":"Estudiante","email":"test@example.test" (0.947667ms)
+✔ login rechaza tipos inválidos antes de MySQL (1.935292ms)
+✔ login rechaza tipos inválidos antes de MySQL (2.508125ms)
+✔ login rechaza tipos inválidos antes de MySQL (1.875ms)
+✔ CUSTOMER recibe403 para ADMIN (0.319833ms)
+✔ usuario ausente recibe401 en autorización (0.153542ms)
+✔ ADMIN continúa autorización ADMIN (0.083541ms)
+✔ lectura permite ambos roles (0.146042ms)
+✔ JWT_SECRET débil se rechaza (0.421208ms)
+✔ bcrypt con sal coste12 rechaza contraseña incorrecta (871.275833ms)
+✔ acepta precio decimal y normaliza nombre (1.159667ms)
+✔ rechaza precio -1 (0.206334ms)
+✔ rechaza precio 0 (0.062333ms)
+✔ rechaza precio NaN (0.081791ms)
+✔ rechaza precio Infinity (0.066291ms)
+✔ rechaza precio  (0.051583ms)
+✔ rechaza precio null (0.061083ms)
+✔ rechaza precio [object Object] (0.050084ms)
+✔ rechaza precio 1.001 (0.080042ms)
+✔ rechaza precio 100000000 (0.0995ms)
+✔ rechaza precio 1e2 (0.060167ms)
+✔ rechaza nombre  (0.12425ms)
+✔ rechaza nombre     (0.057833ms)
+✔ rechaza nombre aaaaaaaaaaaa (0.042791ms)
+✔ rechaza nombre null (0.036542ms)
+✔ rechaza nombre 42 (0.1755ms)
+✔ IDs válidos y límites (0.292917ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1201.694958
