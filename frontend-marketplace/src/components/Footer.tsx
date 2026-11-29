@@ -1,0 +1,1 @@
+export default function Footer() { return <footer className="footer"><div className="shell footer-inner"><strong>NexaMarket<span> · Tecnología para tu día a día</span></strong><span>© {new Date().getFullYear()} NexaMarket. Todos los derechos reservados.</span></div></footer>; }

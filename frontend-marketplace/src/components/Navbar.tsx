@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Navbar() { return <header className="site-header"><nav className="nav shell" aria-label="Navegación principal"><Link href="/" className="brand"><span className="brand-mark">N</span>Nexa<span>Market</span></Link><div className="nav-links"><Link href="/">Inicio</Link><Link href="/#productos">Productos</Link><Link href="/admin" className="nav-admin">Administración ↗</Link></div></nav></header>; }
